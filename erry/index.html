@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YUTANAYA</title>
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/512px-React-icon.svg.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+</head>
+<body>
+
+    <div id="preloader"><div class="spinner"></div></div>
+
+    <div class="top-bar">
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="id" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+            <button class="lang-btn" data-lang="en" aria-label="Switch to English">EN</button>
+        </div>
+        <div class="theme-switcher">
+            <input type="checkbox" id="dark-mode-toggle" aria-label="Toggle dark mode">
+            <label for="dark-mode-toggle"></label>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="#header" class="nav-link" data-section="header">Home</a>
+        <a href="#toko" class="nav-link" data-section="toko" data-key="nav_toko">Toko</a>
+        <a href="#musik" class="nav-link" data-section="musik" data-key="nav_musik">Musik</a>
+        <a href="#kontak" class="nav-link" data-section="kontak" data-key="nav_kontak">Kontak</a>
+    </nav>
+
+    <div class="container">
+        <header id="header">
+            <label for="profile-upload" class="profile-picture-container" title="Klik untuk ganti foto">
+                <img src="gambar/erry.jpeg" alt="Foto Profil" class="profile-picture" id="profilePic">
+            </label>
+            <input type="file" id="profile-upload" accept="image/*" style="display: none;">
+            
+            <h1 id="greeting-header"></h1>
+            <p><span data-key="header_intro">Saya seorang</span> <span id="typing-text"></span></p>
+        </header>
+
+        <section class="social-media">
+            <a href="https://www.instagram.com/yutanaya13" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@dtanaya9" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.facebook.com/yutanaya13" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://youtube.com/@gandeliku" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </section>
+
+        <section class="toko" id="toko">
+            <h2 data-key="toko_title">Toko Saya</h2>
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-bar" data-key-placeholder="toko_search_placeholder" placeholder="Cari produk...">
+            </div>
+            <div id="category-filters" class="category-filters"></div>
+            <div id="product-grid" class="product-grid"></div>
+        </section>
+
+        <section class="musik" id="musik">
+            <h2 data-key="musik_title">Pilih Musik Favoritmu</h2>
+            <div id="music-controls" class="music-controls"></div>
+            <div id="music-player-container"><p data-key="musik_pilih_prompt">Pilih playlist untuk memulai.</p></div>
+            <div class="audio-visualizer"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+        </section>
+        
+        <section class="kontak" id="kontak">
+            <h2 data-key="kontak_title">Hubungi Saya</h2>
+            <form id="contact-form" action="https://formspree.io/f/mvgwdqql" method="POST">
+                <input type="text" name="name" data-key-placeholder="kontak_nama_placeholder" placeholder="Nama Anda" required>
+                <input type="email" name="_replyto" data-key-placeholder="kontak_email_placeholder" placeholder="Email Anda" required>
+                <textarea name="message" rows="5" data-key-placeholder="kontak_pesan_placeholder" placeholder="Pesan Anda" required></textarea>
+                <button type="submit" class="submit-button">
+                    <span class="default-text" data-key="kontak_kirim_btn">Kirim Pesan</span>
+                    <span class="sending-text"><i class="fas fa-spinner"></i><span data-key="kontak_mengirim_btn">Mengirim...</span></span>
+                </button>
+                <div id="form-status"></div>
+            </form>
+        </section>
+    </div>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" aria-label="Tutup">×</span>
+            <img id="modal-img" src="" alt="Gambar Produk">
+            <h2 id="modal-title"></h2>
+            <p id="modal-price" class="harga"></p>
+            <p id="modal-desc"></p>
+            <a id="modal-wa-link" href="#" class="wa-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> <span data-key="modal_pesan_btn">Pesan via WhatsApp</span>
+            </a>
+        </div>
+    </div>
+    
+    <div id="cookie-banner" class="cookie-banner">
+        <p data-key="cookie_text">Situs ini menggunakan penyimpanan lokal untuk meningkatkan pengalaman Anda.</p>
+        <button id="cookie-accept-btn" data-key="cookie_accept_btn">Mengerti</button>
+    </div>
+
+    <a href="#" id="scrollTopBtn" title="Kembali ke atas" aria-label="Kembali ke atas"><i class="fas fa-arrow-up"></i></a>
+    <script src="script.js"></script>
+</body>
+</html>
